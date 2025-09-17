@@ -85,6 +85,8 @@ type Bot struct {
 
 	stopMu     sync.RWMutex
 	stopClient chan struct{}
+
+	testEnvMode bool
 }
 
 // Settings represents a utility struct for passing certain
@@ -122,6 +124,9 @@ type Settings struct {
 
 	// Offline allows to create a bot without network for testing purposes.
 	Offline bool
+
+	// TestEnvMode connect to Telegram Test Environment.
+	TestEnvMode bool
 }
 
 var defaultOnError = func(err error, c Context) {
